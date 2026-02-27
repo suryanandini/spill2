@@ -1,0 +1,35 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bangers", system-ui, sans-serif;
+  --font-comic: "Comic Neue", cursive;
+  --color-spill-purple: #A855F7;
+  --color-spill-yellow: #FACC15;
+  --color-spill-pink: #FB7185;
+  --color-spill-dark: #0F0716;
+}
+
+@layer base {
+  body {
+    @apply bg-spill-dark text-zinc-400 font-sans;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+}
+
+@utility comic-border {
+  @apply border-4 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)];
+}
+
+@utility comic-button {
+  @apply comic-border px-6 py-2 font-display text-xl uppercase transition-transform active:translate-x-1 active:translate-y-1 active:shadow-none;
+}
+
+@utility speech-bubble {
+  @apply relative bg-white text-black p-6 rounded-3xl comic-border;
+}
+
+.speech-bubble::after {
+  content: '';
+  @apply absolute bottom-[-20px] left-[40px] w-0 h-0 border-l-[20px] border-l-transparent border-r-[20px] border-r-transparent border-t-[20px] border-t-black;
+}
